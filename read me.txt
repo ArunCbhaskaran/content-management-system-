@@ -1,0 +1,18 @@
+ MODEL
+ user and post model creation (Y)
+
+ CONTROLLER
+ user controller creation (Y)
+ admin controller creation
+ post controller creation
+ dashbord controller creation
+
+ ROUTER
+ user router
+ post router
+ admin router
+
+ MIDDLEWARE
+ authentication
+ role
+
