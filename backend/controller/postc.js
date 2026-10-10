@@ -53,7 +53,7 @@ exports.createpost = async (req, res) => {
 
 exports.getmypost = async (req, res) => {
   try {
-    const mypost = req.params._id;
+    const mypost = req.user.id;
     if (!mypost) {
       return res.status(401).json({ message: "authentication failed" });
     }
@@ -94,7 +94,7 @@ exports.deletepost = async (req, res) => {
     if (user.role !== "Admin") {
       res.status(500).json({ message: "you dont have the right" });
     }
-    const data = await postm.deleteOne({ id: id });
+    const data = await postm.deleteOne({ _id: id });
     res.status(200).json({ message: "post deleted", data });
   } catch (error) {
     res.status(500).json({ message: "data not saved", error: error.message });
